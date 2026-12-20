@@ -14,5 +14,11 @@ export function generarReporte(estado: EstadoMatricula): string {
 
         case "FINALIZADA":
             return `Matrícula finalizada. Nota media: ${estado.notaMedia}`;
+
+        default:
+            const estadoDesconocido: never = estado;
+            throw new Error(
+                `Estado de matrícula desconocido: ${JSON.stringify(estadoDesconocido)}`
+            );
     }
 }
